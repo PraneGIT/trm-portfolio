@@ -30,6 +30,16 @@ class SpaceEffect {
         window.addEventListener('mousedown', () => this.warpSpeed = this.maxWarpSpeed);
         window.addEventListener('mouseup', () => this.warpSpeed = 0);
 
+        // Touch support
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                this.mouseX = e.touches[0].clientX;
+                this.mouseY = e.touches[0].clientY;
+            }
+        });
+        window.addEventListener('touchstart', () => this.warpSpeed = this.maxWarpSpeed);
+        window.addEventListener('touchend', () => this.warpSpeed = 0);
+
         // Start loop
         this.animate();
     }

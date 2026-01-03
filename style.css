@@ -434,6 +434,20 @@ body {
     box-shadow: 0 0 20px var(--secondary-color);
 }
 
+/* Mobile Banner */
+.mobile-banner {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    text-align: left;
+    margin-bottom: 0.5rem;
+    text-shadow: var(--glow);
+    border-bottom: 1px solid var(--secondary-color);
+    padding-bottom: 0.2rem;
+    font-weight: bold;
+    padding-left: 0.5rem;
+}
+
 /* ===== Responsive Design ===== */
 @media (max-width: 768px) {
     body {
@@ -468,15 +482,24 @@ body {
     }
 
     #banner {
-        font-size: 0.6rem;
+        display: none;
+    }
+
+    .mobile-banner {
+        display: block !important;
     }
 
     .quick-actions {
+        display: flex;
         flex-direction: column;
+        gap: 0.5rem;
     }
 
     .action-btn {
         width: 100%;
+        padding: 0.6rem;
+        font-size: 0.9rem;
+        text-align: left;
     }
 }
 
