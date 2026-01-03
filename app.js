@@ -101,6 +101,16 @@ async function init() {
         // Initialize Virtual File System
         fs = new VirtualFileSystem(portfolioData);
 
+        // Initialize Background Effect
+        if (portfolioData.terminalConfig && portfolioData.terminalConfig.background) {
+            try {
+                bgEffect = new SpaceEffect('bg-canvas');
+                bgEffect.setConfig(portfolioData.terminalConfig.background);
+            } catch (e) {
+                console.error("Failed to init background:", e);
+            }
+        }
+
         // Show boot sequence, then terminal
         setTimeout(() => {
             document.getElementById('boot-sequence').style.display = 'none';
