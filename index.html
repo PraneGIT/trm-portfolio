@@ -11,14 +11,14 @@
     <!-- HTMX -->
     <script src="https://unpkg.com/htmx.org@1.9.10"></script>
 
-    <!-- Figlet.js for ASCII Art -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/figlet/1.5.1/figlet.min.js"></script>
+
 
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
 
     <!-- Utilities -->
     <script src="font.js"></script>
+    <script src="filesystem.js"></script>
 
     <!-- Preconnect for fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,7 +49,7 @@
 
                 <!-- Input area -->
                 <div class="input-line">
-                    <span class="prompt">guest@pranjal:~$</span>
+                    <span class="prompt" id="input-label">guest@pranjal:~$</span>
                     <input type="text" id="command-input" class="command-input" autocomplete="off" autofocus>
                 </div>
 
