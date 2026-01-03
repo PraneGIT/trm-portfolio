@@ -251,7 +251,12 @@ function processCommand(cmd, args) {
         case 'github': window.open(`https://github.com/${portfolioData.personal.github}`, '_blank'); addOutput('Opening GitHub...'); break;
         case 'linkedin': window.open(`https://linkedin.com/in/${portfolioData.personal.linkedin}`, '_blank'); addOutput('Opening LinkedIn...'); break;
         case 'resume':
-            addOutput('Resume download feature coming soon! Use "contact" to get in touch.', 'success');
+            if (portfolioData.personal.resume) {
+                window.open(portfolioData.personal.resume, '_blank');
+                addOutput('Opening resume...');
+            } else {
+                addOutput('Resume link not available in configuration.', 'error');
+            }
             break;
 
         default:
@@ -422,18 +427,51 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Simple autocomplete
+// Enhanced autocomplete
 function autocomplete(input) {
-    const value = input.value.toLowerCase();
-    if (!value) return;
+    const rawValue = input.value;
+    const parts = rawValue.split(/\s+/);
+    const lastPart = parts[parts.length - 1]; // What we are actively typing
 
-    const commands = ['help', 'ls', 'cd', 'cat', 'pwd', 'about', 'projects', 'experience', 'skills', 'contact', 'clear',
-        'whoami', 'date', 'echo', 'email', 'github', 'linkedin', 'banner', 'resume'];
-    // TODO: Add file autocompletion from fs.currentDir
-    const matches = commands.filter(cmd => cmd.startsWith(value));
+    // 1. Command Autocomplete (if only one part and not ending with space)
+    if (parts.length === 1) {
+        const commands = [
+            'help', 'ls', 'cd', 'cat', 'pwd', 'about', 'projects', 'experience',
+            'skills', 'education', 'achievements', 'contact', 'clear', 'whoami',
+            'date', 'echo', 'email', 'github', 'linkedin', 'banner', 'resume'
+        ];
 
-    if (matches.length === 1) {
-        input.value = matches[0];
-    } else if (matches.length > 1) {
-        addOutput(`Possible commands: ${matches.join(', ')}`, 'success');
+        const matches = commands.filter(cmd => cmd.startsWith(lastPart.toLowerCase()));
+
+        if (matches.length === 1) {
+            input.value = matches[0] + ' '; // Add space for next argument
+        } else if (matches.length > 1) {
+            addOutput(`Possible commands: ${matches.join(', ')}`, 'success');
+        }
+    }
+    // 2. File/Directory Autocomplete (if command is present)
+    else {
+        // Get current directory children from fs
+        if (!fs || !fs.currentDir || !fs.currentDir.children) return;
+
+        const currentFiles = Object.keys(fs.currentDir.children);
+        // Add special navigation items if appropriate
+        currentFiles.push('..');
+
+        const matches = currentFiles.filter(f => f.toLowerCase().startsWith(lastPart.toLowerCase()));
+
+        if (matches.length === 1) {
+            // Replace the last part with the full match
+            parts[parts.length - 1] = matches[0];
+            input.value = parts.join(' ');
+
+            // If it's a directory, maybe add a slash? 
+            // For now, let's keep it simple.
+            if (fs.currentDir.children[matches[0]] && fs.currentDir.children[matches[0]].type === 'dir') {
+                input.value += '/';
+            }
+        } else if (matches.length > 1) {
+            addOutput(`Possible files: ${matches.join(', ')}`, 'success');
+        }
     }
 }

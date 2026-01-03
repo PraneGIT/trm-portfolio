@@ -242,12 +242,19 @@ class VirtualFileSystem {
 
     // Helpers
     resolveChild(name) {
+        if (name && name.length > 1 && name.endsWith('/')) {
+            name = name.slice(0, -1);
+        }
         return this.currentDir.children[name];
     }
 
     resolvePath(pathStr) {
         // Simple resolver for now (only supports child, .., ~)
         if (pathStr === '~') return this.root.children['home'].children['guest'];
+
+        if (pathStr && pathStr.length > 1 && pathStr.endsWith('/')) {
+            pathStr = pathStr.slice(0, -1);
+        }
         return this.currentDir.children[pathStr];
     }
 
