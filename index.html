@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pranjal Jha - Portfolio Terminal</title>
+    <meta name="description"
+        content="Pranjal Jha - Software Developer Portfolio. Retro terminal-themed interactive resume.">
+
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+
+    <!-- Figlet.js for ASCII Art -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/figlet/1.5.1/figlet.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Utilities -->
+    <script src="font.js"></script>
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="crt">
+        <div class="scanline"></div>
+        <div class="terminal-container">
+            <!-- Boot sequence -->
+            <div id="boot-sequence" class="boot-sequence">
+                <div class="boot-line">BIOS v2.1.0 - Initializing...</div>
+                <div class="boot-line">Loading portfolio.sys...</div>
+                <div class="boot-line">Mounting /dev/pranjal...</div>
+                <div class="boot-line">Starting terminal interface...</div>
+                <div class="boot-line">Ready.</div>
+            </div>
+
+            <!-- Main terminal -->
+            <div id="terminal" class="terminal" style="display: none;">
+                <!-- Banner -->
+                <pre id="banner"></pre>
+
+                <!-- Output area -->
+                <div id="output" class="output"></div>
+
+                <!-- Input area -->
+                <div class="input-line">
+                    <span class="prompt">guest@pranjal:~$</span>
+                    <input type="text" id="command-input" class="command-input" autocomplete="off" autofocus>
+                </div>
+
+                <!-- Quick action buttons for non-tech users -->
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="executeCommand('help')">
+                        <span class="btn-icon">?</span> Help
+                    </button>
+                    <button class="action-btn" onclick="executeCommand('about')">
+                        <span class="btn-icon">👤</span> About
+                    </button>
+                    <button class="action-btn" onclick="executeCommand('experience')">
+                        <span class="btn-icon">💼</span> Work
+                    </button>
+                    <button class="action-btn" onclick="executeCommand('projects')">
+                        <span class="btn-icon">🚀</span> Projects
+                    </button>
+                    <button class="action-btn" onclick="executeCommand('skills')">
+                        <span class="btn-icon">⚡</span> Skills
+                    </button>
+                    <button class="action-btn contact-btn" onclick="executeCommand('contact')">
+                        <span class="btn-icon">📧</span> Contact Me
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main script -->
+    <script src="app.js"></script>
+</body>
+
+</html>

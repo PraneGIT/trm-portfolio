@@ -1,0 +1,493 @@
+/* ===== CSS Variables ===== */
+:root {
+    --primary-color: #00ff41;
+    --secondary-color: #00cc33;
+    --bg-color: #000000;
+    --text-shadow: 0 0 5px var(--primary-color);
+    --glow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+}
+
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--primary-color);
+    font-family: 'Share Tech Mono', 'VT323', monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* ===== CRT Effect Container ===== */
+.crt {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-color);
+    overflow: hidden;
+}
+
+/* Scanline effect */
+.crt::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 2px);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Screen flicker animation */
+.crt::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(18, 16, 16, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    animation: flicker 0.15s infinite;
+    z-index: 11;
+}
+
+@keyframes flicker {
+    0% {
+        opacity: 0.27861;
+    }
+
+    5% {
+        opacity: 0.34769;
+    }
+
+    10% {
+        opacity: 0.23604;
+    }
+
+    15% {
+        opacity: 0.90626;
+    }
+
+    20% {
+        opacity: 0.18128;
+    }
+
+    25% {
+        opacity: 0.83891;
+    }
+
+    30% {
+        opacity: 0.65583;
+    }
+
+    35% {
+        opacity: 0.67807;
+    }
+
+    40% {
+        opacity: 0.26559;
+    }
+
+    45% {
+        opacity: 0.84693;
+    }
+
+    50% {
+        opacity: 0.96019;
+    }
+
+    55% {
+        opacity: 0.08594;
+    }
+
+    60% {
+        opacity: 0.20313;
+    }
+
+    65% {
+        opacity: 0.71988;
+    }
+
+    70% {
+        opacity: 0.53455;
+    }
+
+    75% {
+        opacity: 0.37288;
+    }
+
+    80% {
+        opacity: 0.71428;
+    }
+
+    85% {
+        opacity: 0.70419;
+    }
+
+    90% {
+        opacity: 0.7003;
+    }
+
+    95% {
+        opacity: 0.36108;
+    }
+
+    100% {
+        opacity: 0.24387;
+    }
+}
+
+/* Scanline overlay */
+.scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 255, 65, 0.03) 50%,
+            rgba(0, 0, 0, 0.2) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9;
+    animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(100%);
+    }
+}
+
+/* ===== Terminal Container ===== */
+.terminal-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 5;
+}
+
+/* Custom scrollbar */
+.terminal-container::-webkit-scrollbar {
+    width: 10px;
+}
+
+.terminal-container::-webkit-scrollbar-track {
+    background: rgba(0, 255, 65, 0.1);
+}
+
+.terminal-container::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    box-shadow: var(--text-shadow);
+}
+
+/* ===== Boot Sequence ===== */
+.boot-sequence {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.boot-line {
+    margin: 0.5rem 0;
+    text-shadow: var(--text-shadow);
+    animation: typewriter 0.5s steps(40) forwards;
+    opacity: 0;
+}
+
+.boot-line:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.boot-line:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.boot-line:nth-child(3) {
+    animation-delay: 1.0s;
+}
+
+.boot-line:nth-child(4) {
+    animation-delay: 1.4s;
+}
+
+.boot-line:nth-child(5) {
+    animation-delay: 1.8s;
+}
+
+@keyframes typewriter {
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===== Terminal ===== */
+.terminal {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Banner */
+#banner {
+    margin: 0 0 2rem 0;
+    padding: 0;
+    white-space: pre;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 1.1rem;
+    text-shadow: var(--glow);
+    line-height: 1.2;
+    overflow-x: auto;
+}
+
+/* Output area */
+.output {
+    margin-bottom: 1rem;
+    min-height: 200px;
+}
+
+.output-line {
+    margin: 0.5rem 0;
+    text-shadow: var(--text-shadow);
+    animation: fadeIn 0.3s ease-in;
+}
+
+.command-echo {
+    color: var(--secondary-color);
+    margin: 1rem 0 0.5rem 0;
+}
+
+.command-echo .prompt {
+    color: var(--primary-color);
+}
+
+.error {
+    color: #ff4444;
+    text-shadow: 0 0 5px #ff4444;
+}
+
+.success {
+    color: var(--primary-color);
+}
+
+.section-title {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin: 1rem 0 0.5rem 0;
+    text-decoration: underline;
+    text-shadow: var(--glow);
+}
+
+.section-content {
+    margin-left: 1rem;
+    margin-bottom: 1rem;
+}
+
+.item-title {
+    color: var(--secondary-color);
+    font-weight: bold;
+    margin-top: 0.8rem;
+}
+
+.item-meta {
+    color: rgba(0, 255, 65, 0.7);
+    font-size: 0.9rem;
+}
+
+.highlight {
+    margin-left: 1rem;
+    padding-left: 0.5rem;
+    border-left: 2px solid var(--primary-color);
+}
+
+.link {
+    color: var(--primary-color);
+    text-decoration: underline;
+    cursor: pointer;
+    text-shadow: var(--text-shadow);
+}
+
+.link:hover {
+    text-shadow: var(--glow);
+}
+
+/* ===== Input Line ===== */
+.input-line {
+    display: flex;
+    align-items: center;
+    margin: 1rem 0;
+}
+
+.prompt {
+    color: var(--primary-color);
+    margin-right: 0.5rem;
+    text-shadow: var(--glow);
+    white-space: nowrap;
+}
+
+.command-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--primary-color);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 16px;
+    text-shadow: var(--text-shadow);
+    caret-color: var(--primary-color);
+}
+
+.command-input::selection {
+    background: var(--primary-color);
+    color: var(--bg-color);
+}
+
+/* Blinking cursor effect */
+.command-input {
+    position: relative;
+}
+
+/* ===== Quick Action Buttons ===== */
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(0, 255, 65, 0.3);
+}
+
+.action-btn {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 0.6rem 1.2rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: var(--text-shadow);
+    box-shadow: 0 0 5px rgba(0, 255, 65, 0.3);
+}
+
+.action-btn:hover {
+    background: var(--primary-color);
+    color: var(--bg-color);
+    box-shadow: var(--glow);
+    text-shadow: none;
+    transform: translateY(-2px);
+}
+
+.action-btn:active {
+    transform: translateY(0);
+}
+
+.btn-icon {
+    margin-right: 0.3rem;
+}
+
+.contact-btn {
+    border-color: var(--secondary-color);
+    color: var(--secondary-color);
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.contact-btn:hover {
+    background: var(--secondary-color);
+    box-shadow: 0 0 20px var(--secondary-color);
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+
+    .terminal-container {
+        padding: 1rem;
+    }
+
+    #banner {
+        font-size: 0.8rem;
+    }
+
+    .quick-actions {
+        gap: 0.5rem;
+    }
+
+    .action-btn {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 12px;
+    }
+
+    #banner {
+        font-size: 0.6rem;
+    }
+
+    .quick-actions {
+        flex-direction: column;
+    }
+
+    .action-btn {
+        width: 100%;
+    }
+}
+
+/* ===== Utility Classes ===== */
+.hidden {
+    display: none;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* List styling */
+ul {
+    list-style: none;
+    margin-left: 1rem;
+}
+
+ul li::before {
+    content: "▸ ";
+    color: var(--secondary-color);
+    margin-right: 0.5rem;
+}
