@@ -206,7 +206,7 @@ function processCommand(cmd, args) {
         case 'echo': addOutput(args.join(' ')); break;
 
         // Funny Commands
-        case 'exit': addOutput('There is no escape. 😈', 'error'); break;
+        case 'exit': addOutput('There is no escape. >:)', 'error'); break;
         case 'vi':
         case 'vim':
         case 'nano': addOutput(`Cannot open text editor. (User not cool enough)`, 'error'); break;
@@ -261,32 +261,49 @@ function processCommand(cmd, args) {
 
 // Command implementations
 function showHelp() {
-    let output = '<div class="section-title">Available Commands</div><div class="section-content">';
+    let output = '';
+
+    // Priority Commands: About Me
+    output += '<div class="section-title">>> About Me</div><div class="section-content">';
     output += '<ul>';
-    const commands = {
+    const priorityCommands = {
+        'about': 'Learn about me',
+        'experience': 'View my work experience',
+        'projects': 'See my projects',
+        'skills': 'View my technical skills',
+        'education': 'Educational background',
+        'achievements': 'Awards and achievements',
+        'contact': 'Get my contact information',
+        'email': 'Send me an email',
+        'github': 'Visit my GitHub profile',
+        'linkedin': 'Visit my LinkedIn profile',
+        'resume': 'Download my resume'
+    };
+    for (const [c, d] of Object.entries(priorityCommands)) {
+        output += `<li><span style="color: var(--secondary-color)">${c}</span> - ${d}</li>`;
+    }
+    output += '</ul></div><br>';
+
+    // Low Priority Commands: System/Linux
+    output += '<div class="section-title">$_ Terminal Commands</div><div class="section-content">';
+    output += '<ul>';
+    const systemCommands = {
+        'help': 'Show available commands',
+        'ls [dir]': 'List directory contents',
         'cd [dir]': 'Change directory',
-        'cat [file]': 'Concatenate and display file content',
+        'cat [file]': 'Display file content',
         'pwd': 'Print working directory',
         'whoami': 'Display current user',
         'date': 'Display current date and time',
         'echo [text]': 'Display a line of text',
-        'about': 'Learn about me (or cat about.md)',
-        'experience / work': 'View my work experience (rich view)',
-        'projects': 'See my projects (rich view)',
-        'skills / tech': 'View my technical skills (rich view)',
-        'education': 'Educational background (rich view)',
-        'achievements': 'Awards and achievements (rich view)',
-        'contact': 'Get my contact information (or cat contact.txt)',
-        'email': 'Send me an email',
-        'github': 'Visit my GitHub profile',
-        'linkedin': 'Visit my LinkedIn profile',
         'clear': 'Clear the terminal',
         'banner': 'Show welcome banner'
     };
-    for (const [c, d] of Object.entries(commands)) {
+    for (const [c, d] of Object.entries(systemCommands)) {
         output += `<li><span style="color: var(--secondary-color)">${c}</span> - ${d}</li>`;
     }
     output += '</ul></div>';
+
     addOutput(output);
 }
 
