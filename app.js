@@ -4,6 +4,7 @@
 let portfolioData = null;
 let commandHistory = [];
 let historyIndex = -1;
+let swallowInput = false;
 
 // ASCII Font Definition is now loaded from font.js
 
@@ -157,6 +158,10 @@ function scrollToBottom() {
 function executeCommand(cmd) {
     const input = document.getElementById('command-input');
     if (cmd) input.value = cmd;
+    if (swallowInput) {
+        input.value = '';
+        return;
+    }
     const rawCommand = input.value.trim();
     if (!rawCommand) return;
 
@@ -423,6 +428,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // Keep input focused
     document.addEventListener('click', () => {
         input.focus();
+    });
+
+    // Hyperdrive Easter Egg Trigger
+    window.addEventListener('hyperdriveTriggered', async () => {
+        if (swallowInput) return;
+        swallowInput = true;
+
+        const terminalContainer = document.querySelector('.terminal-container');
+
+        addOutput('<br><span class="success">HYPERDRIVE ENGAGED.</span>');
+        addOutput('<span class="success">SIGNAL INTERCEPTED: towel.blinkenlights.nl</span>');
+        addOutput('Establishing telnet connection...');
+
+        setTimeout(async () => {
+            terminalContainer.classList.add('fade-out');
+
+            // Load and start Star Wars
+            const player = new StarWarsPlayer('star-wars-overlay');
+            const loaded = await player.load();
+            if (loaded) {
+                setTimeout(() => {
+                    player.start();
+                }, 2000); // Wait for fade out
+            } else {
+                addOutput('Connection lost. (Failed to load movie)', 'error');
+                terminalContainer.classList.remove('fade-out');
+                swallowInput = false;
+            }
+        }, 2000);
     });
 });
 

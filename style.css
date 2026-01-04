@@ -523,3 +523,49 @@ ul li::before {
     color: var(--secondary-color);
     margin-right: 0.5rem;
 }
+
+/* Star Wars Easter Egg */
+.terminal-container.fade-out {
+    opacity: 0;
+    transition: opacity 2s ease-out;
+    pointer-events: none;
+}
+
+.star-wars-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;
+    z-index: 100;
+    display: none;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    color: #e5c07b;
+    /* Goldish color like original star wars */
+    white-space: pre;
+    line-height: 1.2;
+    overflow: hidden;
+    font-size: 1.1vw;
+}
+
+.star-wars-overlay.active {
+    display: flex;
+    animation: fadeIn 2s forwards;
+}
+
+@media (max-width: 768px) {
+    .star-wars-overlay {
+        font-size: 1.5vw;
+    }
+}
+
+@media (max-width: 480px) {
+    .star-wars-overlay {
+        font-size: 2.5vw;
+    }
+}

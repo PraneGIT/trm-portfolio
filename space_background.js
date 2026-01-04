@@ -12,6 +12,9 @@ class SpaceEffect {
         this.warpSpeed = 0; // Additional speed from interaction
         this.maxWarpSpeed = 20.0;
         this.chars = ['.', '*', '+', 'o', 'x'];
+        this.warpDuration = 0;
+        this.hyperdriveThreshold = 5000; // 5 seconds
+        this.isHyperdriveTriggered = false;
 
         // Mouse/Focus
         this.mouseX = this.width / 2;
@@ -81,6 +84,22 @@ class SpaceEffect {
 
         const currentSpeed = this.speed + this.warpSpeed;
 
+        // Track hyperdrive duration
+        if (this.warpSpeed >= this.maxWarpSpeed && !this.isHyperdriveTriggered) {
+            if (!this.warpStartTime) {
+                this.warpStartTime = Date.now();
+            } else {
+                this.warpDuration = Date.now() - this.warpStartTime;
+                if (this.warpDuration >= this.hyperdriveThreshold) {
+                    this.isHyperdriveTriggered = true;
+                    this.triggerHyperdrive();
+                }
+            }
+        } else {
+            this.warpStartTime = null;
+            this.warpDuration = 0;
+        }
+
         this.ctx.fillStyle = '#00ff41'; // Matrix Green
         this.ctx.font = '14px monospace';
 
@@ -129,5 +148,11 @@ class SpaceEffect {
             if (config.warpSpeed) this.maxWarpSpeed = config.warpSpeed;
             this.initStars(); // Re-init with new count
         }
+    }
+
+    triggerHyperdrive() {
+        // Dispatch custom event to be caught by app.js
+        const event = new CustomEvent('hyperdriveTriggered');
+        window.dispatchEvent(event);
     }
 }
