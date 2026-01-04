@@ -255,6 +255,7 @@ function processCommand(cmd, args) {
         case 'email': window.location.href = `mailto:${portfolioData.personal.email}`; addOutput('Opening mail...'); break;
         case 'github': window.open(`https://github.com/${portfolioData.personal.github}`, '_blank'); addOutput('Opening GitHub...'); break;
         case 'linkedin': window.open(`https://linkedin.com/in/${portfolioData.personal.linkedin}`, '_blank'); addOutput('Opening LinkedIn...'); break;
+        case 'twitter': window.open(`https://x.com/${portfolioData.personal.twitter}`, '_blank'); addOutput('Opening Twitter...'); break;
         case 'resume':
             if (portfolioData.personal.resume) {
                 window.open(portfolioData.personal.resume, '_blank');
@@ -287,6 +288,7 @@ function showHelp() {
         'email': 'Send me an email',
         'github': 'Visit my GitHub profile',
         'linkedin': 'Visit my LinkedIn profile',
+        'twitter': 'Visit my Twitter (X) profile',
         'resume': 'Download my resume'
     };
     for (const [c, d] of Object.entries(priorityCommands)) {
@@ -472,7 +474,7 @@ function autocomplete(input) {
         const commands = [
             'help', 'ls', 'cd', 'cat', 'pwd', 'about', 'projects', 'experience',
             'skills', 'education', 'achievements', 'contact', 'clear', 'whoami',
-            'date', 'echo', 'email', 'github', 'linkedin', 'banner', 'resume'
+            'date', 'echo', 'email', 'github', 'linkedin', 'twitter', 'banner', 'resume'
         ];
 
         const matches = commands.filter(cmd => cmd.startsWith(lastPart.toLowerCase()));

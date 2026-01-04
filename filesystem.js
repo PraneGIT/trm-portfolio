@@ -125,14 +125,15 @@ class VirtualFileSystem {
         return `<span style="color: #c678dd">Name:</span> <span style="color: #e5c07b">${p.name}</span>\n` +
             `<span style="color: #c678dd">Title:</span> <span style="color: #61afef">${p.title}</span>\n` +
             `<span style="color: #c678dd">Location:</span> <span style="color: #98c379">${p.location}</span>\n\n` +
-            `[E] ${p.email}\n[T] ${p.mobile}`;
+            `[E] ${p.email}\n[T] ${p.mobile}\n[X] @${p.twitter}`;
     }
 
     formatContact(p) {
         return `<span style="color: #e06c75">[E] Email:</span> <a href="mailto:${p.email}" style="color: #61afef">${p.email}</a>\n` +
             `<span style="color: #e06c75">[T] Mobile:</span> <span style="color: #98c379">${p.mobile}</span>\n` +
             `<span style="color: #e06c75">[G] GitHub:</span> <a href="https://github.com/${p.github}" target="_blank" style="color: #61afef">github.com/${p.github}</a>\n` +
-            `<span style="color: #e06c75">[L] LinkedIn:</span> <a href="https://linkedin.com/in/${p.linkedin}" target="_blank" style="color: #61afef">linkedin.com/in/${p.linkedin}</a>`;
+            `<span style="color: #e06c75">[L] LinkedIn:</span> <a href="https://linkedin.com/in/${p.linkedin}" target="_blank" style="color: #61afef">linkedin.com/in/${p.linkedin}</a>\n` +
+            `<span style="color: #e06c75">[X] Twitter:</span> <a href="https://x.com/${p.twitter}" target="_blank" style="color: #61afef">x.com/${p.twitter}</a>`;
     }
 
     // --- Commands ---
