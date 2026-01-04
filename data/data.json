@@ -1,0 +1,202 @@
+{
+  "banner": {
+    "text": "PRANJAL JHA",
+    "subtitle": "Software Developer | Open Source Contributor | ",
+    "separator": "═══════════════════════════════════════════════════════════════════════════════════",
+    "hints": [
+      "Type 'help' to see available commands or click the buttons below to get started.",
+      "Type 'contact' to get in touch with me!"
+    ]
+  },
+  "personal": {
+    "name": "Pranjal Jha",
+    "title": "Software Developer",
+    "email": "pranjaljha00@gmail.com",
+    "mobile": "8789891878",
+    "github": "PraneGIT",
+    "linkedin": "pranjal-jha-85880a229",
+    "twitter": "PraneGIT",
+    "resume": "https://drive.google.com/file/d/1ocs5pW_2Uh_hJWq55NR5yFiaWlMTb_yb/view?usp=sharing",
+    "location": "India"
+  },
+  "education": {
+    "institution": "Indian Institute of Information Technology Jabalpur, India",
+    "degree": "B.Tech in Computer Science & Engineering",
+    "cgpa": "8.0/10",
+    "duration": "Dec 2021 – June 2025",
+    "coursework": [
+      "Algorithms",
+      "Data Structures",
+      "Database Management System",
+      "Object Oriented Programming",
+      "Operating System",
+      "Computer Networks",
+      "Software Engineering"
+    ]
+  },
+  "skills": {
+    "languages": [
+      "Python",
+      "Go",
+      "Java/Kotlin",
+      "C/C++",
+      "JavaScript"
+    ],
+    "frameworks": [
+      "FastAPI",
+      "Compose",
+      "NodeJs",
+      "ExpressJs",
+      "gRPC",
+      "Android SDK"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "DynamoDB",
+      "MongoDB",
+      "Redis"
+    ],
+    "tools": [
+      "Docker",
+      "Kubernetes",
+      "Kafka",
+      "Nginx",
+      "Git"
+    ]
+  },
+  "experience": [
+    {
+      "title": "Software Developer",
+      "company": "Securiti",
+      "location": "Bengaluru",
+      "duration": "Aug 2025 – Present",
+      "technologies": [
+        "Go",
+        "Python",
+        "Docker",
+        "Kubernetes"
+      ],
+      "highlights": [
+        "Built a scalable mock server using Go for backend and NextJS for frontend, containerized with Docker and orchestrated via Kubernetes",
+        "Enabled large-scale testing without relying on production services, significantly reducing infrastructure costs and improving testing efficiency"
+      ]
+    },
+    {
+      "title": "Software Development Intern",
+      "company": "Delhivery Limited",
+      "location": "Gurgaon",
+      "duration": "Jan 2025 – July 2025",
+      "technologies": [
+        "Flask/Python",
+        "Go",
+        "Kafka",
+        "Redis"
+      ],
+      "highlights": [
+        "Designed event-driven architecture using Flask, Kafka and Redis to separate business logic in TMS, improving modularity and maintainability",
+        "Implemented bidding feature in TMS allowing transporters to bid on shipper lots using Flask and Kafka, creating new revenue streams",
+        "Developed bulk entity update feature in Go for TMS, optimizing database operations by implementing batch processing with proper locking mechanisms"
+      ]
+    },
+    {
+      "title": "Open-Source Contributor",
+      "company": "Stdlib-Js",
+      "location": "Remote",
+      "duration": "March 2024 – April 2024",
+      "technologies": [
+        "Javascript",
+        "Node.js",
+        "C"
+      ],
+      "highlights": [
+        "Participated in multiple discussions, contributing to the improvement and expansion of the Stdlib-JS library and utilities",
+        "Engaged in closing several GitHub issues, including high-priority refactoring tasks and the addition of new mathematical sequences",
+        "Wrote unit tests in JS, C and BLAS"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Lichess Notifier",
+      "technologies": [
+        "Go",
+        "Gomail",
+        "REST"
+      ],
+      "description": "Real-time notification system for Lichess.org games",
+      "highlights": [
+        "Developed a FastAPI service that tracks Lichess.org games and sends real-time notifications when opponents make moves",
+        "Demonstrates the use of concurrent programming, signal handling, and email notifications in Go"
+      ],
+      "github": "https://github.com/PraneGIT/lichess-notifier"
+    },
+    {
+      "name": "Chitransh-App",
+      "technologies": [
+        "Kotlin",
+        "NodeJS",
+        "MongoDB",
+        "Digital Ocean",
+        "Nginx",
+        "FCM"
+      ],
+      "description": "Community-based Android application with robust backend",
+      "highlights": [
+        "Developed a community-based Android application with a robust NodeJS backend and MongoDB database",
+        "Deployed the backend on Digital Ocean with Nginx, in cloud infrastructure and server configuration for optimal performance",
+        "Implemented Firebase Cloud Messaging (FCM) for real-time notifications, improving user engagement"
+      ],
+      "github": "https://github.com/chitransh-digital/Chitransh_App"
+    }
+  ],
+  "achievements": [
+    "Won the College round of SIH position among 100+ teams in Smart India '23 hackathon at IIIT Jabalpur",
+    "GDSC LEAD (Android), IIITDMJ - conducted many sessions on Android Dev",
+    "Specialist on Codeforces (max rating: 1405) solved 200+ questions",
+    "Rating of 1700+ with 400 questions on Leetcode",
+    "Semifinalists in Amazon HackOn, Flipkart Grid with over 20,000+ participants",
+    "Google Kickstart 2022 with the best rank of 1794"
+  ],
+  "commands": {
+    "help": "Display all available commands",
+    "about": "Display information about Pranjal",
+    "whoami": "Alias for about",
+    "experience": "Show work experience",
+    "work": "Alias for experience",
+    "projects": "List all projects",
+    "skills": "Display technical skills",
+    "tech": "Alias for skills",
+    "education": "Show educational background",
+    "achievements": "List achievements and awards",
+    "contact": "Get contact information",
+    "email": "Quick email link",
+    "github": "Open GitHub profile",
+    "linkedin": "Open LinkedIn profile",
+    "twitter": "Open Twitter (X) profile",
+    "resume": "Download resume PDF",
+    "clear": "Clear the terminal",
+    "banner": "Show welcome banner"
+  },
+  "terminalConfig": {
+    "welcomeMessage": "Welcome to the Terminal Portfolio!",
+    "background": {
+      "style": "space",
+      "starCount": 125,
+      "baseSpeed": 1.25,
+      "warpSpeed": 20.0
+    },
+    "files": {
+      "dont_open_me.txt": "https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1 <br>(...but thanks for checking out my portfolio!)",
+      "todo.txt": "- Build a portfolio<br>- Add cool terminal effects<br>- Get hired<br>- <s>Take over the world</s>",
+      ".bashrc": "# .bashrc\nexport PATH=$PATH:/bin:/usr/bin\nalias ls=\"ls --color=auto\"\n"
+    },
+    "messages": {
+      "sudo": "[sudo] password for guest: <br><span style='color:red'>Authentication failed. Incident reported to the FBI.</span>",
+      "rm": "rm: cannot remove '{file}': Permission denied. Why are you trying to delete my portfolio? 😢",
+      "mkdir": "mkdir: cannot create directory '{dir}': Read-only file system (This is just a website, bro)",
+      "touch": "touch: cannot touch '{file}': Permission denied (nice try hacker)",
+      "binary": "Error: Binary file... just kidding, it's empty.",
+      "permissionDenied": "Permission denied"
+    }
+  }
+}
