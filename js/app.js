@@ -111,20 +111,47 @@ async function init() {
                 console.error("Failed to init background:", e);
             }
         }
-
-        // Show boot sequence, then terminal
-        setTimeout(() => {
-            document.getElementById('boot-sequence').style.display = 'none';
-            document.getElementById('terminal').style.display = 'block';
-            document.getElementById('banner').textContent = buildBanner();
-            document.getElementById('command-input').focus();
-            updatePrompt();
-        }, 2500);
-
     } catch (error) {
         console.error('Failed to load portfolio data:', error);
         addOutput('ERROR: Failed to load portfolio data. Please refresh the page.', 'error');
     }
+}
+
+function startTerminalSession() {
+    const splash = document.getElementById('splash-screen');
+    const crt = document.querySelector('.crt');
+    const terminal = document.getElementById('terminal');
+    const input = document.getElementById('command-input');
+
+    // 1. Fullscreen
+    try {
+        if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+        } else if (document.documentElement.webkitRequestFullscreen) {
+            document.documentElement.webkitRequestFullscreen();
+        } else if (document.documentElement.msRequestFullscreen) {
+            document.documentElement.msRequestFullscreen();
+        }
+    } catch (e) {
+        console.warn("Fullscreen request failed:", e);
+    }
+
+    // 2. Visual Effects
+    splash.style.opacity = '0';
+    setTimeout(() => splash.style.display = 'none', 1000);
+    crt.classList.add('power-on');
+
+    // 3. Boot Sequence
+    setTimeout(() => {
+        document.getElementById('boot-sequence').style.display = 'block';
+        setTimeout(() => {
+            document.getElementById('boot-sequence').style.display = 'none';
+            terminal.style.display = 'block';
+            document.getElementById('banner').textContent = buildBanner();
+            input.focus();
+            updatePrompt();
+        }, 2200); // Sequence duration
+    }, 500);
 }
 
 function updatePrompt() {
@@ -394,6 +421,19 @@ function showContact() {
 // Event Listeners
 document.addEventListener('DOMContentLoaded', () => {
     init();
+
+    const splash = document.getElementById('splash-screen');
+    if (splash) {
+        // Any click or keypress triggers the boot
+        const triggerBoot = (e) => {
+            splash.removeEventListener('click', triggerBoot);
+            window.removeEventListener('keydown', triggerBoot);
+            startTerminalSession();
+        };
+
+        splash.addEventListener('click', triggerBoot);
+        window.addEventListener('keydown', triggerBoot);
+    }
 
     const input = document.getElementById('command-input');
 

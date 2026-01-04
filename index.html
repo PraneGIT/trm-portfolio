@@ -28,12 +28,20 @@
 </head>
 
 <body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="halted-container">
+            <div class="halted-line">PRESS ANY KEY TO START</div>
+            <div class="cursor-line"><span class="cursor">_</span></div>
+        </div>
+    </div>
+
     <div class="crt">
         <canvas id="bg-canvas"></canvas>
         <div class="scanline"></div>
         <div class="terminal-container">
             <!-- Boot sequence -->
-            <div id="boot-sequence" class="boot-sequence">
+            <div id="boot-sequence" class="boot-sequence" style="display: none;">
                 <div class="boot-line">BIOS v2.1.0 - Initializing...</div>
                 <div class="boot-line">Loading portfolio.sys...</div>
                 <div class="boot-line">Mounting /dev/pranjal...</div>
